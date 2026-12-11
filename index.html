@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VidyaSetu — Online Tutor Booking System India | 1-on-1 Verified Mentors</title>
+  <meta name="description" content="Book verified 1-on-1 online tutors across India for CBSE, ICSE, State Boards, JEE, NEET, CUET, Coding, and Languages. Free 30-min demo class & IST flexible slots." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Announcement Strip -->
+  <div class="top-banner" role="region" aria-label="Promotions">
+    <span>🇮🇳 <strong>First 30-Min 1-on-1 Demo Class is ₹0</strong> — Use code <code>VIDYA10</code> for 10% off monthly study packs!</span>
+  </div>
+
+  <!-- Header / Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand" aria-label="VidyaSetu Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="url(#vsGrad)" />
+            <path d="M9 12.5L18 8L27 12.5L18 17L9 12.5Z" fill="#FFFFFF" />
+            <path d="M12 15.8V22.5C12 24.4 14.7 26 18 26C21.3 26 24 24.4 24 22.5V15.8L18 18.8L12 15.8Z" fill="#FFE8CC" />
+            <defs>
+              <linearGradient id="vsGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#14213D" />
+                <stop offset="1" stop-color="#E85D04" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>VidyaSetu</strong>
+          <small>India's 1-on-1 Tutor Bridge</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#tutors">Find Tutors</a>
+        <a href="#categories">Boards &amp; Exams</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#reviews">Results</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost" id="btnOpenBecomeTutor">Become a Tutor</button>
+        <button type="button" class="btn btn-outline-primary" id="btnOpenBookings">
+          <span class="icon-cal" aria-hidden="true">📅</span>
+          <span>My Bookings</span>
+          <span class="badge-count" id="bookingsCountBadge">0</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="btnMobileMenu" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#tutors">Find Tutors</a>
+      <a href="#categories">Boards &amp; Exams</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#reviews">Results</a>
+      <a href="#faq">FAQ</a>
+      <div class="mobile-nav-cta">
+        <button type="button" class="btn btn-outline-primary btn-block" id="btnMobileBookings">My Bookings</button>
+        <button type="button" class="btn btn-primary btn-block" id="btnMobileBecomeTutor">Become a Tutor</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-bg-shapes" aria-hidden="true">
+        <div class="shape-orb orb-1"></div>
+        <div class="shape-orb orb-2"></div>
+      </div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow-pill">
+            <span class="dot-live"></span>
+            Trusted by 42,000+ Indian Students &amp; Parents · IST Live Slots
+          </div>
+          <h1>Learn 1-on-1 with India’s Top <span class="highlight-text">Verified Tutors</span></h1>
+          <p class="hero-sub">
+            Master CBSE, ICSE, State Boards, JEE, NEET, CUET &amp; Coding with handpicked IIT, NIT, AIIMS &amp; Delhi University educators — in English, Hindi, or your regional language.
+          </p>
+
+          <!-- Hero Search Bar -->
+          <form class="hero-search-card" id="heroSearchForm" role="search">
+            <div class="search-field">
+              <label for="heroSubjectInput">Subject or Exam</label>
+              <input type="text" id="heroSubjectInput" placeholder="e.g. Physics, JEE, Class 10 Maths, Python..." autocomplete="off" />
+            </div>
+            <div class="search-divider"></div>
+            <div class="search-field">
+              <label for="heroBoardSelect">Board / Goal</label>
+              <select id="heroBoardSelect">
+                <option value="all">All Boards &amp; Exams</option>
+                <option value="CBSE">CBSE</option>
+                <option value="ICSE">ICSE / ISC</option>
+                <option value="JEE">JEE Main &amp; Adv</option>
+                <option value="NEET">NEET UG</option>
+                <option value="CUET">CUET &amp; Boards</option>
+                <option value="Coding">Coding &amp; Tech</option>
+                <option value="Languages">Languages &amp; UPSC</option>
+                <option value="State Board">State Boards</option>
+              </select>
+            </div>
+            <div class="search-divider"></div>
+            <div class="search-field">
+              <label for="heroLangSelect">Language</label>
+              <select id="heroLangSelect">
+                <option value="all">Any Language</option>
+                <option value="English">English</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Hinglish">Hinglish</option>
+                <option value="Tamil">Tamil</option>
+                <option value="Telugu">Telugu</option>
+                <option value="Bengali">Bengali</option>
+                <option value="Marathi">Marathi</option>
+                <option value="Kannada">Kannada</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-search">
+              Find Tutors
+            </button>
+          </form>
+
+          <!-- Quick Popular Tags -->
+          <div class="popular-tags" aria-label="Popular Searches">
+            <span>Popular:</span>
+            <button type="button" class="tag-pill" data-query="Physics" data-board="JEE">JEE Physics</button>
+            <button type="button" class="tag-pill" data-query="Maths" data-board="CBSE">Class 10 CBSE Maths</button>
+            <button type="button" class="tag-pill" data-query="Biology" data-board="NEET">NEET Biology</button>
+            <button type="button" class="tag-pill" data-query="Python" data-board="Coding">Python &amp; DSA</button>
+            <button type="button" class="tag-pill" data-query="English" data-board="CUET">English &amp; CUET</button>
+            <button type="button" class="tag-pill" data-query="Chemistry" data-board="ICSE">ICSE Chemistry</button>
+          </div>
+        </div>
+
+        <!-- Hero Right Visual Showcase Card -->
+        <div class="hero-visual">
+          <div class="showcase-card main-showcase">
+            <div class="showcase-header">
+              <span class="live-badge">● Live IST Slot Available Today</span>
+              <span class="upi-chip">UPI · Zero Fee Demo</span>
+            </div>
+            <div class="showcase-tutor-preview">
+              <div class="mini-avatar" style="background: linear-gradient(135deg, #14213D, #274C77);">AS</div>
+              <div>
+                <strong>Aarav Sharma</strong>
+                <p>IIT Delhi · M.Tech Physics</p>
+                <div class="mini-rating">★ 4.96 (318 reviews) · ₹750/hr</div>
+              </div>
+            </div>
+            <div class="showcase-slots">
+              <span>Today, 6:00 PM IST</span>
+              <span>Today, 7:30 PM IST</span>
+              <span>Tomorrow, 8:00 AM IST</span>
+            </div>
+            <div class="showcase-outcome">
+              <div class="outcome-stat">
+                <strong>94%</strong>
+                <span>Students improved by 15+ marks in 6 weeks</span>
+              </div>
+              <div class="outcome-stat">
+                <strong>12 min</strong>
+                <span>Avg. tutor response time</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-trust-card">
+            <div class="trust-check">✓</div>
+            <div>
+              <strong>Aadhaar &amp; Degree Verified</strong>
+              <span>Background-checked mentors from 22+ Indian cities</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Strip -->
+      <div class="container trust-strip">
+        <div class="trust-item">
+          <strong>1,800+</strong>
+          <span>Verified Educators</span>
+        </div>
+        <div class="trust-item">
+          <strong>28 States</strong>
+          <span>Pan-India Live Coverage</span>
+        </div>
+        <div class="trust-item">
+          <strong>₹0 Trial</strong>
+          <span>Free 30-Min Demo First</span>
+        </div>
+        <div class="trust-item">
+          <strong>4.9 / 5</strong>
+          <span>Average Parent Rating</span>
+        </div>
+        <div class="trust-item">
+          <strong>UPI / Cards</strong>
+          <span>Secure Indian Payments</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Boards & Exam Categories Section -->
+    <section class="section categories-section" id="categories">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">CURATED LEARNING TRACKS</span>
+            <h2>Explore by Indian Board &amp; Competitive Exam</h2>
+          </div>
+          <p class="section-desc">Click any category below to filter our verified tutors tailored to your exact syllabus and exam pattern.</p>
+        </div>
+
+        <div class="categories-grid" id="categoriesGrid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Tutor Marketplace Section -->
+    <section class="section marketplace-section" id="tutors">
+      <div class="container">
+        <div class="marketplace-top">
+          <div>
+            <span class="section-kicker">VERIFIED MENTORS · IST SCHEDULE</span>
+            <h2>Book Your 1-on-1 Online Tutor</h2>
+          </div>
+          <div class="marketplace-controls-top">
+            <button type="button" class="btn btn-outline btn-sm" id="btnShowSavedOnly" aria-pressed="false">
+              ♡ Saved (<span id="savedCountBadge">0</span>)
+            </button>
+            <div class="sort-wrap">
+              <label for="sortSelect">Sort:</label>
+              <select id="sortSelect">
+                <option value="recommended">Recommended</option>
+                <option value="rating">Highest Rated</option>
+                <option value="price-asc">Price: Low to High (₹)</option>
+                <option value="price-desc">Price: High to Low (₹)</option>
+                <option value="experience">Most Experienced</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="marketplace-layout">
+          <!-- Filters Sidebar -->
+          <aside class="filters-panel" id="filtersPanel" aria-label="Tutor Filters">
+            <div class="filters-header">
+              <h3>Refine Tutors</h3>
+              <button type="button" class="link-btn" id="btnResetFilters">Reset All</button>
+            </div>
+
+            <div class="filter-group">
+              <label for="filterSearch">Search Name, Subject, City</label>
+              <input type="text" id="filterSearch" placeholder="e.g. Organic Chemistry, Bengaluru..." />
+            </div>
+
+            <div class="filter-group">
+              <label for="filterBoard">Board / Exam</label>
+              <select id="filterBoard">
+                <option value="all">All Boards &amp; Exams</option>
+                <option value="CBSE">CBSE</option>
+                <option value="ICSE">ICSE / ISC</option>
+                <option value="State Board">State Boards</option>
+                <option value="JEE">JEE Main &amp; Adv</option>
+                <option value="NEET">NEET UG</option>
+                <option value="CUET">CUET</option>
+                <option value="Coding">Coding &amp; AI</option>
+                <option value="Languages">Languages &amp; UPSC</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filterClass">Class / Level</label>
+              <select id="filterClass">
+                <option value="all">All Classes &amp; Levels</option>
+                <option value="Class 1-5">Primary (Class 1–5)</option>
+                <option value="Class 6-8">Middle School (Class 6–8)</option>
+                <option value="Class 9-10">Secondary Boards (Class 9–10)</option>
+                <option value="Class 11-12">Senior Secondary (Class 11–12)</option>
+                <option value="Competitive">Competitive (JEE/NEET/CUET/CAT)</option>
+                <option value="Skills">College &amp; Skills</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filterLanguage">Teaching Language</label>
+              <select id="filterLanguage">
+                <option value="all">Any Language</option>
+                <option value="English">English</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Hinglish">Hinglish</option>
+                <option value="Tamil">Tamil</option>
+                <option value="Telugu">Telugu</option>
+                <option value="Bengali">Bengali</option>
+                <option value="Marathi">Marathi</option>
+                <option value="Kannada">Kannada</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <div class="range-label-row">
+                <label for="filterMaxPrice">Max Hourly Fee</label>
+                <strong id="maxPriceLabel">₹2,000/hr</strong>
+              </div>
+              <input type="range" id="filterMaxPrice" min="350" max="2000" step="50" value="2000" />
+              <div class="range-ticks">
+                <span>₹350</span>
+                <span>₹1,200</span>
+                <span>₹2,000</span>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label>Quick Preferences</label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="filterFreeDemo" />
+                <span>Free 30-min Demo Available</span>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="filterTodaySlot" />
+                <span>Available Today (IST)</span>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="filterTopRated" />
+                <span>4.8★ &amp; Above Only</span>
+              </label>
+            </div>
+          </aside>
+
+          <!-- Tutor Results Area -->
+          <div class="tutors-results-wrap">
+            <div class="results-meta" id="resultsMeta">
+              Showing <strong>0</strong> verified tutors
+            </div>
+            <div class="active-filter-chips" id="activeFilterChips"></div>
+
+            <div class="tutors-grid" id="tutorsGrid">
+              <!-- Populated dynamically by app.js -->
+            </div>
+
+            <div class="empty-state" id="emptyTutorsState" hidden>
+              <div class="empty-icon">🔍</div>
+              <h3>No tutors match those exact filters</h3>
+              <p>Try widening your hourly fee range or clearing one of the board/language filters.</p>
+              <button type="button" class="btn btn-primary" id="btnEmptyReset">Show All Tutors</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section how-section" id="how-it-works">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-kicker">SIMPLE 3-STEP PROCESS</span>
+          <h2>From Finding a Mentor to Your First Live Class</h2>
+          <p class="section-desc">Designed for busy Indian families and exam aspirants — book in under 90 seconds.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-num">01</div>
+            <h3>Filter by Board, Exam &amp; Language</h3>
+            <p>Choose CBSE, ICSE, State Board, JEE, NEET, CUET, or Coding tutors who teach in your preferred language and hourly budget (₹350–₹2,000/hr).</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">02</div>
+            <h3>Book a ₹0 Demo in Your IST Slot</h3>
+            <p>Pick a convenient morning, after-school, or evening IST slot. Meet the tutor 1-on-1 for 30 minutes free before paying for a full session or monthly pack.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">03</div>
+            <h3>Pay via UPI &amp; Track Progress</h3>
+            <p>Pay securely via GPay, PhonePe, Paytm UPI, or Cards. Get HD interactive whiteboard classes, NCERT/PYQ notes, and instant reschedule flexibility.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Student & Parent Testimonials -->
+    <section class="section reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">VERIFIED STUDENT OUTCOMES</span>
+            <h2>Loved by Parents &amp; Toppers Across India</h2>
+          </div>
+          <p class="section-desc">Real score improvements from Delhi, Bengaluru, Mumbai, Hyderabad, Pune, and Chennai.</p>
+        </div>
+        <div class="testimonials-grid" id="testimonialsGrid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section faq-section" id="faq">
+      <div class="container faq-container">
+        <div class="section-header centered">
+          <span class="section-kicker">QUESTIONS ANSWERED</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list" id="faqList">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-text">
+          <strong>VidyaSetu</strong>
+          <small>Online Tutor Booking System India</small>
+        </div>
+        <p>Connecting students in 28 Indian states &amp; 8 Union Territories with Aadhaar-verified IIT, NIT, AIIMS &amp; Board specialist educators.</p>
+        <div class="footer-badges">
+          <span>🔒 256-bit SSL</span>
+          <span>🇮🇳 Made for Bharat</span>
+          <span>⚡ Instant IST Booking</span>
+        </div>
+      </div>
+      <div>
+        <h4>Popular Boards</h4>
+        <ul>
+          <li><a href="#tutors" data-footer-board="CBSE">CBSE Class 6–12</a></li>
+          <li><a href="#tutors" data-footer-board="ICSE">ICSE &amp; ISC</a></li>
+          <li><a href="#tutors" data-footer-board="State Board">Maharashtra &amp; State Boards</a></li>
+          <li><a href="#tutors" data-footer-board="CUET">CUET UG Preparation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Competitive &amp; Skills</h4>
+        <ul>
+          <li><a href="#tutors" data-footer-board="JEE">JEE Main &amp; Advanced</a></li>
+          <li><a href="#tutors" data-footer-board="NEET">NEET UG Medical</a></li>
+          <li><a href="#tutors" data-footer-board="Coding">Python, Java &amp; DSA</a></li>
+          <li><a href="#tutors" data-footer-board="Languages">Spoken English &amp; UPSC</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support &amp; Payments</h4>
+        <ul>
+          <li>📞 +91 80 4568 2200 (IST 8 AM–10 PM)</li>
+          <li>✉️ support@vidyasetu.in</li>
+          <li>💳 UPI · RuPay · Visa · NetBanking</li>
+          <li>📍 Bengaluru · Delhi NCR · Mumbai</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 VidyaSetu EdTech Pvt. Ltd. All rights reserved.</span>
+      <span>All prices in Indian Rupees (₹ INR) · Inclusive of platform whiteboard &amp; notes</span>
+    </div>
+  </footer>
+
+  <!-- Tutor Profile Modal -->
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle" hidden>
+    <div class="modal-dialog modal-lg">
+      <button type="button" class="modal-close" data-close-modal="profileModal" aria-label="Close Profile">✕</button>
+      <div id="profileModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Multi-Step Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle" hidden>
+    <div class="modal-dialog modal-md">
+      <button type="button" class="modal-close" data-close-modal="bookingModal" aria-label="Close Booking">✕</button>
+      <div id="bookingModalBody"></div>
+    </div>
+  </div>
+
+  <!-- My Bookings Drawer / Modal -->
+  <div class="modal-backdrop" id="myBookingsModal" role="dialog" aria-modal="true" aria-labelledby="myBookingsTitle" hidden>
+    <div class="modal-dialog modal-lg">
+      <button type="button" class="modal-close" data-close-modal="myBookingsModal" aria-label="Close My Bookings">✕</button>
+      <div class="drawer-header">
+        <div>
+          <span class="section-kicker">STUDENT DASHBOARD</span>
+          <h2 id="myBookingsTitle">My Scheduled &amp; Saved Sessions</h2>
+        </div>
+      </div>
+      <div class="tabs-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-bookings-tab="upcoming">Upcoming (<span id="upcomingTabCount">0</span>)</button>
+        <button type="button" class="tab-btn" data-bookings-tab="saved">Saved Tutors (<span id="savedTabCount">0</span>)</button>
+        <button type="button" class="tab-btn" data-bookings-tab="cancelled">Cancelled (<span id="cancelledTabCount">0</span>)</button>
+      </div>
+      <div id="myBookingsBody" class="bookings-body"></div>
+    </div>
+  </div>
+
+  <!-- Become a Tutor Modal -->
+  <div class="modal-backdrop" id="becomeTutorModal" role="dialog" aria-modal="true" aria-labelledby="becomeTutorTitle" hidden>
+    <div class="modal-dialog modal-md">
+      <button type="button" class="modal-close" data-close-modal="becomeTutorModal" aria-label="Close Tutor Application">✕</button>
+      <div class="modal-head-simple">
+        <span class="section-kicker">TEACH ON VIDYASETU</span>
+        <h2 id="becomeTutorTitle">Apply as a Verified Indian Tutor</h2>
+        <p>Keep 88% of your hourly fee with weekly UPI/IMPS payouts. Publish a live tutor profile card right away to preview.</p>
+      </div>
+      <form id="becomeTutorForm" class="tutor-app-form">
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="appTutorName">Full Name *</label>
+            <input type="text" id="appTutorName" required placeholder="e.g. Siddharth Verma" />
+          </div>
+          <div class="form-field">
+            <label for="appTutorCity">City *</label>
+            <input type="text" id="appTutorCity" required placeholder="e.g. Pune, Maharashtra" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="appTutorDegree">Highest Qualification *</label>
+            <input type="text" id="appTutorDegree" required placeholder="e.g. M.Sc Physics, Delhi University" />
+          </div>
+          <div class="form-field">
+            <label for="appTutorRate">Hourly Rate (₹ INR) *</label>
+            <input type="number" id="appTutorRate" required min="300" max="3000" step="50" value="650" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="appTutorSubjects">Subjects (comma separated) *</label>
+            <input type="text" id="appTutorSubjects" required placeholder="e.g. Physics, Mathematics" />
+          </div>
+          <div class="form-field">
+            <label for="appTutorBoard">Primary Board / Exam *</label>
+            <select id="appTutorBoard" required>
+              <option value="CBSE">CBSE</option>
+              <option value="ICSE">ICSE / ISC</option>
+              <option value="JEE">JEE Main &amp; Adv</option>
+              <option value="NEET">NEET UG</option>
+              <option value="CUET">CUET</option>
+              <option value="Coding">Coding &amp; Tech</option>
+              <option value="Languages">Languages &amp; UPSC</option>
+              <option value="State Board">State Board</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="appTutorLanguages">Teaching Languages *</label>
+            <input type="text" id="appTutorLanguages" required placeholder="e.g. English, Hindi, Marathi" value="English, Hindi" />
+          </div>
+          <div class="form-field">
+            <label for="appTutorExp">Teaching Experience (Years) *</label>
+            <input type="number" id="appTutorExp" required min="1" max="40" value="5" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="appTutorBio">Teaching Bio &amp; Approach *</label>
+          <textarea id="appTutorBio" rows="3" required placeholder="Describe your teaching style, NCERT/PYQ focus, or past student results..."></textarea>
+        </div>
+        <div class="form-actions-end">
+          <button type="button" class="btn btn-ghost" data-close-modal="becomeTutorModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit &amp; Preview Live Card</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
